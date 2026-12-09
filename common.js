@@ -6,8 +6,9 @@ async function api(path,opt={}){
   const headers={...(opt.body?{'Content-Type':'application/json'}:{}),...(tok()?{Authorization:'Bearer '+tok()}:{})};
   let r;
   try{r=await fetch(API+path,{...opt,headers,body:opt.body?JSON.stringify(opt.body):undefined})}
-  catch{throw new Error('Cannot reach the server at '+API)}
+  catch{throw new Error('Cannot reach the backend at '+API+'. Use the Server button to set its address.')}
   if(r.status===401){document.dispatchEvent(new Event('rk-auth'));throw new Error('Please sign in')}
+  if(!r.ok&&r.status===404&&/github\.io$/.test(location.hostname)&&API===location.origin)throw new Error('No backend set. Use the Server button.');
   if(!r.ok){let m=r.statusText;try{const j=await r.json();m=typeof j.detail==='string'?j.detail:JSON.stringify(j.detail||j)}catch{}throw new Error(m)}
   return r.status===204?null:r.json();
 }

@@ -46,3 +46,7 @@ label input,label select,label textarea{margin-top:4px}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);width:min(380px,92vw)}
 .days label{display:inline-flex;gap:4px;align-items:center;margin:0 10px 6px 0;color:var(--ink)}
 .days input{width:auto;margin:0}
+
+a.btn{text-decoration:none;display:inline-block}
+input[type=date],input[type=time]{width:auto;min-width:170px}
+.grid input[type=date],.grid input[type=time]{width:100%}
