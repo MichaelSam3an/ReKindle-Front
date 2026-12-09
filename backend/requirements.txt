@@ -1,9 +1,0 @@
-fastapi
-uvicorn[standard]
-sqlalchemy
-python-dotenv
-apscheduler
-pywebpush
-openai
-pytest
-httpx
